@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatGPT Performance Booster</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- 头部 -->
+    <header class="popup-header">
+      <div class="header-title">
+        <span class="header-icon">⚡</span>
+        <h1>CPB</h1>
+        <span class="header-subtitle">Performance Booster</span>
+      </div>
+      <label class="toggle-switch" id="main-toggle-label">
+        <input type="checkbox" id="main-toggle" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </header>
+
+    <!-- 状态面板 -->
+    <section class="stats-panel" id="stats-panel">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-messages">—</div>
+          <div class="stat-label">消息数</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-dom">—</div>
+          <div class="stat-label">DOM 节点</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-optimized">—</div>
+          <div class="stat-label">已优化</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-status">—</div>
+          <div class="stat-label">状态</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 优化级别 -->
+    <section class="settings-section">
+      <div class="section-title">优化强度</div>
+      <div class="level-selector" id="level-selector">
+        <button class="level-btn" data-level="light">
+          <span class="level-icon">🍃</span>
+          <span class="level-name">轻度</span>
+          <span class="level-desc">仅 CSS 优化</span>
+        </button>
+        <button class="level-btn active" data-level="medium">
+          <span class="level-icon">⚡</span>
+          <span class="level-name">中等</span>
+          <span class="level-desc">CSS + 输入隔离</span>
+        </button>
+        <button class="level-btn" data-level="aggressive">
+          <span class="level-icon">🔥</span>
+          <span class="level-name">激进</span>
+          <span class="level-desc">DOM 简化</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 设置选项 -->
+    <section class="settings-section">
+      <div class="section-title">设置</div>
+      <div class="setting-row">
+        <span class="setting-label">自动优化</span>
+        <label class="toggle-switch small">
+          <input type="checkbox" id="auto-clean" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">显示状态浮标</span>
+        <label class="toggle-switch small">
+          <input type="checkbox" id="show-stats" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">优化阈值（消息数）</span>
+        <div class="threshold-input">
+          <button class="threshold-btn" id="threshold-dec">−</button>
+          <span class="threshold-value" id="threshold-value">10</span>
+          <button class="threshold-btn" id="threshold-inc">+</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 操作按钮 -->
+    <section class="actions-section">
+      <button class="action-btn primary" id="force-clean-btn">
+        <span>🧹</span> 一键深度清理
+      </button>
+      <button class="action-btn secondary" id="refresh-stats-btn">
+        <span>🔄</span> 刷新统计
+      </button>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="popup-footer">
+      <span>ChatGPT Performance Booster v1.0</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

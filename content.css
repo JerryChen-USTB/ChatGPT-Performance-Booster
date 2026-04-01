@@ -1,0 +1,121 @@
+/* ============================================
+   ChatGPT Performance Booster — Injected Styles
+   ============================================ */
+
+/* 
+ * 策略 1: content-visibility 优化
+ * 对对话中的每条消息应用 content-visibility: auto
+ * 浏览器自动跳过离屏消息的布局和绘制
+ */
+
+/* ChatGPT 消息容器 — 应用 content-visibility
+   支持多种 DOM 结构模式以适应 ChatGPT 的频繁更新 */
+[data-testid^="conversation-turn-"]:not(.cpb-visible),
+article[data-testid]:not(.cpb-visible) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 200px;
+}
+
+/* 正在被查看的消息保持完全渲染 */
+[data-testid^="conversation-turn-"].cpb-visible,
+article[data-testid].cpb-visible {
+  content-visibility: visible;
+}
+
+/* 
+ * 策略 2: 输入区域性能隔离
+ * 将输入框从对话内容的布局流中隔离
+ */
+
+/* 输入区域 CSS containment — 防止输入触发全局布局重算 */
+.cpb-input-isolated {
+  contain: layout style;
+  will-change: contents;
+}
+
+/* 主对话区域 containment */
+.cpb-conversation-contained {
+  contain: layout style;
+}
+
+/* 
+ * 策略 3: 已清理消息的样式 
+ * 被简化的消息显示占位符
+ */
+.cpb-simplified {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 150px;
+}
+
+.cpb-simplified .cpb-placeholder {
+  padding: 12px 16px;
+  color: var(--text-tertiary, #999);
+  font-style: italic;
+  font-size: 13px;
+  opacity: 0.6;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.cpb-simplified .cpb-placeholder:hover {
+  opacity: 1.0;
+}
+
+/* 
+ * 策略 4: 减少不必要的动画/过渡
+ * 对离屏元素禁用动画以减少合成开销
+ */
+[data-testid^="conversation-turn-"]:not(.cpb-visible) *,
+article[data-testid]:not(.cpb-visible) * {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+/* 
+ * 性能统计浮标样式
+ */
+.cpb-stats-badge {
+  position: fixed;
+  bottom: 80px;
+  right: 16px;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  line-height: 1.5;
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.cpb-stats-badge:hover {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cpb-stats-badge .cpb-stats-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.cpb-stats-badge .cpb-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.cpb-dot-green { background-color: #34d399; }
+.cpb-dot-yellow { background-color: #fbbf24; }
+.cpb-dot-red { background-color: #f87171; }
